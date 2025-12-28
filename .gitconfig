@@ -98,6 +98,7 @@
 	# Speed up commands involving untracked files such as `git status`.
 	# https://git-scm.com/docs/git-update-index#_untracked_cache
 	untrackedCache = true
+	sshCommand = ssh.exe
 
 [color]
 
@@ -123,11 +124,6 @@
 	added = yellow
 	changed = green
 	untracked = cyan
-
-[commit]
-
-	# https://help.github.com/articles/signing-commits-using-gpg/
-	# gpgsign = true
 
 [diff]
 
@@ -207,3 +203,19 @@
 
 [pull]
 	ff = only
+
+#
+# Signing
+#
+
+[commit]
+  gpgsign = true
+
+[gpg]
+  format = ssh
+
+[user]
+  signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLmRKaoT7w6+qr9EIcM2/t1UkzF9rgJaVFNeWE5CakffFqhBgFxFRYMZ3m6jIxkA0u0wMh2wj/eYhalJ/5OeK+iG6dMfnLgVmXYgC48FkDzi9BXmHIMidqo2DB0tgnvjncSZmfyg6zgFLWau0mXXuyb+9+L4shqESSukpiF+ISeGpwSfVUnGGgxghTJpg1717C9Eud5eLdQ5YyLX14Sd4rAFVxzjBEeVitW10/KZF4Ufqt4xH1n3Ge3/+FFYpMw4LF6xU9A301anAuNIWvW3hw/tmfT9yz2iJ5W/RmSV9I1qwQk9gxt/uWrZAbRdhNb2kmaHiWmrPe7KmNP1+IPW5b
+
+# [gpg "ssh"]
+#  program = "/mnt/c/Users/mnewman/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe"
