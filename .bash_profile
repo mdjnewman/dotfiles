@@ -28,6 +28,9 @@ for option in autocd globstar; do
 	shopt -s "$option" 2> /dev/null;
 done;
 
+# bash-completion juggles LC_* and warns under bash 5.3 if no locale is set
+: "${LANG:=en_GB.UTF-8}"; export LANG;
+
 # Add tab completion for many Bash commands
 if which brew &> /dev/null && [ -r "$(brew --prefix)/etc/profile.d/bash_completion.sh" ]; then
 	# Ensure existing Homebrew v1 completions continue to work
