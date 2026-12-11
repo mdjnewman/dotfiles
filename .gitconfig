@@ -218,13 +218,17 @@
 [gpg]
   format = ssh
 
+[gpg "ssh"]
+  # Git expands `~` itself, on Windows too. Only used to verify signatures.
+  allowedSignersFile = ~/.ssh/allowed_signers
+
 [user]
   signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLmRKaoT7w6+qr9EIcM2/t1UkzF9rgJaVFNeWE5CakffFqhBgFxFRYMZ3m6jIxkA0u0wMh2wj/eYhalJ/5OeK+iG6dMfnLgVmXYgC48FkDzi9BXmHIMidqo2DB0tgnvjncSZmfyg6zgFLWau0mXXuyb+9+L4shqESSukpiF+ISeGpwSfVUnGGgxghTJpg1717C9Eud5eLdQ5YyLX14Sd4rAFVxzjBEeVitW10/KZF4Ufqt4xH1n3Ge3/+FFYpMw4LF6xU9A301anAuNIWvW3hw/tmfT9yz2iJ5W/RmSV9I1qwQk9gxt/uWrZAbRdhNb2kmaHiWmrPe7KmNP1+IPW5b
 
 #
-# Machine-specific settings, such as `user.email`, `core.sshCommand`, `gpg.ssh.program` and
-# `gpg.ssh.allowedSignersFile`. This file is not in the repository; Git ignores
-# the include if it doesn’t exist.
+# Machine-specific settings, such as `user.email`, `core.sshCommand` and
+# `gpg.ssh.program`. This file is not in the repository; Git ignores the include
+# if it doesn’t exist.
 #
 # For example, on WSL with 1Password:
 #
