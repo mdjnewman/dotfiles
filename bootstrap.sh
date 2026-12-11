@@ -13,6 +13,7 @@ function doIt() {
 		--exclude "LICENSE-MIT.txt" \
 		--exclude "README.md" \
 		--exclude "bootstrap.sh" \
+		--exclude "bootstrap.ps1" \
 		--exclude "brew-backup" \
 		--exclude "diff-existing.sh" \
 		--exclude "init" \
