@@ -1,0 +1,5 @@
+# Included from `.gitconfig` for repositories that have a GitHub remote.
+
+[user]
+
+	email = 834173+mdjnewman@users.noreply.github.com

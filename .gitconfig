@@ -98,7 +98,6 @@
 	# Speed up commands involving untracked files such as `git status`.
 	# https://git-scm.com/docs/git-update-index#_untracked_cache
 	untrackedCache = true
-	sshCommand = ssh.exe
 
 [color]
 
@@ -184,7 +183,9 @@
 
 [credential]
 
-	helper = osxkeychain
+	# Use the macOS keychain, but only on macOS. Elsewhere this does nothing, so
+	# any helper from the system config (e.g. Git for Windows) still applies.
+	helper = "!f() { if [ \"$(uname)\" = Darwin ]; then git credential-osxkeychain \"$@\"; fi; }; f"
 
 [user]
 
@@ -217,5 +218,37 @@
 [user]
   signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDLmRKaoT7w6+qr9EIcM2/t1UkzF9rgJaVFNeWE5CakffFqhBgFxFRYMZ3m6jIxkA0u0wMh2wj/eYhalJ/5OeK+iG6dMfnLgVmXYgC48FkDzi9BXmHIMidqo2DB0tgnvjncSZmfyg6zgFLWau0mXXuyb+9+L4shqESSukpiF+ISeGpwSfVUnGGgxghTJpg1717C9Eud5eLdQ5YyLX14Sd4rAFVxzjBEeVitW10/KZF4Ufqt4xH1n3Ge3/+FFYpMw4LF6xU9A301anAuNIWvW3hw/tmfT9yz2iJ5W/RmSV9I1qwQk9gxt/uWrZAbRdhNb2kmaHiWmrPe7KmNP1+IPW5b
 
-# [gpg "ssh"]
-#  program = "/mnt/c/Users/mnewman/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe"
+#
+# Machine-specific settings, such as `core.sshCommand`, `gpg.ssh.program` and
+# `gpg.ssh.allowedSignersFile`. This file is not in the repository; Git ignores
+# the include if it doesn’t exist.
+#
+# For example, on WSL with 1Password:
+#
+#   [core]
+#     sshCommand = ssh.exe
+#   [gpg "ssh"]
+#     program = "/mnt/c/Users/<user>/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe"
+#
+
+[include]
+	path = ~/.gitconfig-local
+
+#
+# Use the GitHub noreply address in any repository with a GitHub remote.
+# Must come after `user.email` above, as the last value wins.
+# Patterns match the URL as stored in the repository’s config, before
+# `insteadOf` is applied, so the `gh:` and `github:` shorthands are listed too.
+#
+
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+	path = ~/.gitconfig-github
+
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+	path = ~/.gitconfig-github
+
+[includeIf "hasconfig:remote.*.url:gh:*/**"]
+	path = ~/.gitconfig-github
+
+[includeIf "hasconfig:remote.*.url:github:*/**"]
+	path = ~/.gitconfig-github
